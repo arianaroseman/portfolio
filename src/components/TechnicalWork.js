@@ -304,7 +304,7 @@ const TechnicalWork = ({ setNextSection, activeSection }) => {
 													</div>
 													<h3>Lighting Technician (Grip & Electric)</h3>
 													<p>
-														Created lighting setups for a noir camp
+														Created lighting setups for a camp
 														horror film.
 													</p>
 													<span>Currently in post-production.</span>
