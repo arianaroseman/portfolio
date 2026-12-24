@@ -1,0 +1,62 @@
+/* GraphicDesign.css */
+
+.graphicdesign-container {
+	--gap: clamp(1.5rem, 4vw, 4rem);
+	--row-height: 70vh;
+
+	min-height: calc(100vh - 50px);
+	width: 100%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #000;
+	padding: clamp(2rem, 6vw, 6rem);
+	box-sizing: border-box;
+}
+
+/* Width capped so the row is never taller than --row-height */
+.graphicdesign-stage {
+	display: flex;
+	align-items: flex-start;
+	justify-content: center;
+	gap: var(--gap);
+	width: 100%;
+	max-width: calc(
+		var(--row-height) * var(--total-aspect) + var(--gap) * (var(--count) - 1)
+	);
+}
+
+/* flex-grow = aspect ratio, so every graphic ends up the same height */
+.graphicdesign-item {
+	flex: var(--aspect) 1 0;
+	min-width: 0;
+	margin: 0;
+}
+
+.graphicdesign-image {
+	display: block;
+	width: 100%;
+	height: auto;
+	user-select: none;
+	-webkit-user-drag: none;
+}
+
+/* Stack vertically on narrow screens */
+@media screen and (max-width: 700px) {
+	.graphicdesign-container {
+		min-height: 100vh;
+		padding: 5rem 2rem;
+	}
+
+	.graphicdesign-stage {
+		flex-direction: column;
+		align-items: center;
+		gap: 2.5rem;
+		max-width: none;
+	}
+
+	.graphicdesign-item {
+		flex: none;
+		width: min(85vw, 420px);
+	}
+}

@@ -6,6 +6,7 @@ import NavbarMobileHome from "./NavbarMobileHome.js";
 import WebDesign from "./WebDesign.js";
 import VFX from "./VFX.js";
 import TechnicalWork from "./TechnicalWork.js";
+import GraphicDesign from "./GraphicDesign.js";
 import Music from "./Music.js";
 import DJMixes from "./DJMixes.js";
 import Graphics from "./Graphics.js";
@@ -151,6 +152,8 @@ export default function Hero() {
 
 			case "TechnicalWork":
 				return <TechnicalWork setNextSection={setNextSection} activeSection={activeSection} />; // Pass setNextSection
+			case "GraphicDesign":
+				return <GraphicDesign />;
 			// case "VFX":
 			// 	return <VFX setNextSection={setNextSection} />;
 			// case "Graphics":

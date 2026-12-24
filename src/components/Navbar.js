@@ -52,6 +52,16 @@ const Navbar = ({ setActiveSection }) => {
 							Technical Work
 						</button>
 					</li>
+					<li className="navitem">
+						<button
+							className={`navlinks ${
+								activeLink === "GraphicDesign" ? "active" : ""
+							}`}
+							onClick={() => handleLinkClick("GraphicDesign")}
+						>
+							Graphic Design
+						</button>
+					</li>
 					{/* <li className="navitem">
 						<button
 							className={`navlinks ${

@@ -45,6 +45,14 @@ const NavbarMobileHome = ({ setActiveSection, activeSection }) => {
 							Technical Work
 						</button>
 					</li>
+					<li className="navitem">
+						<button
+							className="navlinks"
+							onClick={() => handleLinkClick("GraphicDesign")}
+						>
+							Graphic Design
+						</button>
+					</li>
 					{/* <li className="navitem">
 						<button
 							className="navlinks"
