@@ -288,6 +288,7 @@ const DJMixes = ({ setNextSection, activeSection }) => {
 							title="Jane's Birthday Orgy"
 							titleBadge="LOSSLESS"
 							artist="Ariana Roseman"
+							showHours
 						/>
 					</div>
 				</div>

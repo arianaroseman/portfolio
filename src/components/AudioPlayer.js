@@ -5,12 +5,15 @@ import "react-h5-audio-player/lib/styles.css";
 import "./styles/AudioPlayer.css";
 import defaultAlbumArt from "./images/tiulstill.png";
 
-// Format duration in seconds to MM:SS
-const formatTime = (seconds) => {
-	if (!seconds || isNaN(seconds)) return "00:00";
-	const mins = Math.floor(seconds / 60);
-	const secs = Math.floor(seconds % 60);
-	return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+// Format duration in seconds to MM:SS, or HH:MM:SS when showHours is set
+const formatTime = (seconds, showHours = false) => {
+	const total = !seconds || isNaN(seconds) ? 0 : Math.floor(seconds);
+	const pad = (n) => n.toString().padStart(2, '0');
+	const secs = total % 60;
+	if (!showHours) return `${pad(Math.floor(total / 60))}:${pad(secs)}`;
+	const hours = Math.floor(total / 3600);
+	const mins = Math.floor((total % 3600) / 60);
+	return `${pad(hours)}:${pad(mins)}:${pad(secs)}`;
 };
 
 // Browser detection utilities
@@ -111,7 +114,8 @@ const PlaylistPlayer = ({
 	titleBadge = null, // Optional small label next to title (e.g. "LOSSLESS AUDIO")
 	artist = "ARIANA ROSEMAN", 
 	albumArt = defaultAlbumArt,
-	duration = 0 // Duration in seconds
+	duration = 0, // Duration in seconds
+	showHours = false // Show times as HH:MM:SS (for long mixes)
 }) => {
 	const playerRef = useRef(null);
 	const [currentSrc, setCurrentSrc] = useState(() => getBestAudioSource(src, fallbackSrc));
@@ -322,7 +326,7 @@ const PlaylistPlayer = ({
 									flexShrink: 0,
 								}}
 							>
-								{formatTime(currentTime)}
+								{formatTime(currentTime, showHours)}
 							</div>,
 							<div
 								key="time-separator"
@@ -348,7 +352,7 @@ const PlaylistPlayer = ({
 									flexShrink: 0,
 								}}
 							>
-								{formatTime(audioDuration)}
+								{formatTime(audioDuration, showHours)}
 							</div>
 						]}
 						customControlsSection={[
