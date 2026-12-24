@@ -48,9 +48,9 @@ const NavbarMobile = ({ setActiveSection, activeSection }) => {
 					<li className="navitem">
 						<button
 							className="navlinks"
-							onClick={() => handleLinkClick("Lighting")}
+							onClick={() => handleLinkClick("TechnicalWork")}
 						>
-							Lighting
+							Technical Work
 						</button>
 					</li>
 					{/* <li className="navitem">

@@ -5,11 +5,11 @@ import Contact from "./Contact";
 import { Link } from "react-router-dom";
 
 // Import images for each project
-import Image1 from "./images/popmstill3.jpg";
+import Image1 from "./images/kawalightingstill.png";
 import Image2 from "./images/gumgumstill.jpg";
 import Image3 from "./images/laufeystill.png";
-import Image4 from "./images/gentlemenstill.png";
-import Image5 from "./images/futurestill.png";
+import Image4 from "./images/popmstill3.jpg";
+import Image5 from "./images/mccabestill.jpg";
 import Image6 from "./images/tiulstill.png";
 
 // Additional carousel images for a project
@@ -17,7 +17,7 @@ import CarouselImage1 from "./images/popmstill1.jpg";
 import CarouselImage2 from "./images/popmstill2.jpg";
 import CarouselImage3 from "./images/popmstill3.jpg";
 
-const Lighting = ({ setNextSection, activeSection }) => {
+const TechnicalWork = ({ setNextSection, activeSection }) => {
 	const videoUrl =
 		"https://portfolio-videos-current.s3.us-east-1.amazonaws.com/lightingloop.mp4";
 	const mobileVideoUrl =
@@ -115,7 +115,7 @@ const Lighting = ({ setNextSection, activeSection }) => {
 		{
 			id: 1,
 			type: "large",
-			medium: "[Live Events]",
+			medium: "[Clubs & Live Events]",
 			title: "Studio GumGum",
 			status: "",
 			role: "Lighting Technician",
@@ -131,17 +131,15 @@ const Lighting = ({ setNextSection, activeSection }) => {
 		{
 			id: 2,
 			type: "small",
-			medium: "[Feature Film]",
-			title: "Lloyd Kaufman’s The Power of Positive Murder",
+			medium: "[Corporate Conferences and Events]",
+			title: "McCabe Events",
 			status: "",
-			role: "Lighting Technician (Grip & Electric)",
+			role: "Lighting Technician, Audio Engineer, & Video Operator",
 			description: "",
-			image: Image1,
+			image: Image5,
 			modalDescription: "Detailed description for Project 2.",
-			videoUrl: "https://www.youtube.com/embed/example1",
-			hasModal: true,
-			isCarousel: true, // This project uses a carousel instead of a video
-			carouselImages: [CarouselImage1, CarouselImage2, CarouselImage3],
+			hasModal: false,
+			isCarousel: false, // This project uses a carousel instead of a video
 		},
 		{
 			id: 3,
@@ -160,36 +158,35 @@ const Lighting = ({ setNextSection, activeSection }) => {
 		{
 			id: 4,
 			type: "small",
-			medium: "[Promotional Short]",
-			title: "Professor McConaughey on THE GENTLEMEN",
+			medium: "[Feature Film]",
+			title: "Lloyd Kaufman’s The Power of Positive Murder",
 			status: "",
-			role: "Lighting Technician & Camera Operator",
+			role: "Lighting Technician (Grip)",
 			description: "",
 			image: Image4,
 			modalDescription: "Detailed description for Project 4.",
 			videoUrl: "https://www.youtube.com/embed/rIlBoJhQvuY?si=KmEBDbDG9dNrpcJ5",
-			hasModal: true,
+			hasModal: false,
 			isCarousel: false, // This project uses a video instead of a carousel
 		},
 		{
 			id: 5,
 			type: "large",
-			medium: "[TV Spot]",
-			title: "Introducing Future: Unlimited Personal Training",
+			medium: "[Clubs & Live Events]",
+			title: "Kawa Lighting",
 			status: "",
-			role: "Lighting Technician (Grip)",
+			role: "Lighting Technician",
 			description: "",
-			image: Image5,
+			image: Image1,
 			modalDescription: "Detailed description for Project 5.",
-			videoUrl: "https://www.youtube.com/embed/1-KjUlL71NQ?si=SrfXoLvctuvw2Flk",
-			hasModal: true,
+			hasModal: false,
 			isCarousel: false, // This project uses a video instead of a carousel
 		},
 		{
 			id: 6,
 			type: "small",
 			medium: "",
-			title: "Other Projects",
+			title: "All Projects",
 			status: "",
 			role: "",
 			description: "",
@@ -270,16 +267,30 @@ const Lighting = ({ setNextSection, activeSection }) => {
 												{/* <div className="thumbnail-container"></div> */}
 												<div className="content">
 													<div className="project-header">
-														<h1>Event Space: Support Women DJs Studio</h1>
-														<h2>In Progress</h2>
+														<h1>
+															Freelance Work: Singer's Bar
+														</h1>
+														<h2></h2>
 													</div>
-													<h3>Chief Lighting Technician</h3>
+													<h3>Audio Engineer</h3>
 													<p>
-														Designed a permanent lighting setup for boiler room
-														sets.
-													</p>
-													<span>Installation pending.</span>
-												</div>
+														Sets up and operates audio equipment for parties.
+													</p>												
+													</div>
+											</li>
+												<li>
+												{/* <div className="thumbnail-container"></div> */}
+												<div className="content">
+													<div className="project-header">
+														<h1>
+															Freelance Work: McCabe Events (Corporate Conferences)
+														</h1>
+														<h2></h2>
+													</div>
+													<h3>Lighting Technician (Grip & Electric)</h3>
+													<p>
+														Builds and operates lighting, video, and audio setups for clients including Google & Disney.
+													</p>												</div>
 											</li>
 											<li>
 												{/* <div className="thumbnail-container"></div> */}
@@ -293,7 +304,7 @@ const Lighting = ({ setNextSection, activeSection }) => {
 													</div>
 													<h3>Lighting Technician (Grip & Electric)</h3>
 													<p>
-														Created precise lighting setups for a noir camp
+														Created lighting setups for a noir camp
 														horror film.
 													</p>
 													<span>Currently in post-production.</span>
@@ -649,4 +660,4 @@ const Lighting = ({ setNextSection, activeSection }) => {
 	);
 };
 
-export default Lighting;
+export default TechnicalWork;

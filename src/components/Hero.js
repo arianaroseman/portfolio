@@ -5,7 +5,7 @@ import NavbarMobile from "./NavbarMobile.js";
 import NavbarMobileHome from "./NavbarMobileHome.js";
 import WebDesign from "./WebDesign.js";
 import VFX from "./VFX.js";
-import Lighting from "./Lighting.js";
+import TechnicalWork from "./TechnicalWork.js";
 import Music from "./Music.js";
 import DJMixes from "./DJMixes.js";
 import Graphics from "./Graphics.js";
@@ -15,6 +15,10 @@ import Home from "./Home.js";
 // Hash-only sections: not in nav, not restored from sessionStorage
 const SECRET_SECTIONS = new Set(["Unreleased"]);
 const Unreleased = lazy(() => import("./Unreleased.js"));
+
+// Old section names that still resolve (e.g. bookmarked #Lighting links)
+const LEGACY_SECTIONS = { Lighting: "TechnicalWork" };
+const resolveSection = (section) => LEGACY_SECTIONS[section] || section;
 
 export default function Hero() {
 	const [activeSection, setActiveSection] = useState("Home");
@@ -93,7 +97,7 @@ export default function Hero() {
 		}
 	};
 
-	// Function to set the next section, used by back button in `Lighting`
+	// Function to set the next section, used by back button in `TechnicalWork`
 	const setNextSection = (section) => {
 		handleSectionChange(section);
 	};
@@ -120,8 +124,8 @@ export default function Hero() {
 
 	// Set initial section from hash (incl. secret pages) or public sessionStorage
 	useEffect(() => {
-		const hashSection = window.location.hash.replace("#", "");
-		const savedSection = sessionStorage.getItem("lastActiveSection");
+		const hashSection = resolveSection(window.location.hash.replace("#", ""));
+		const savedSection = resolveSection(sessionStorage.getItem("lastActiveSection"));
 		const initialSection =
 			hashSection ||
 			(savedSection && !SECRET_SECTIONS.has(savedSection) ? savedSection : null) ||
@@ -145,8 +149,8 @@ export default function Hero() {
 			// case "Cinematography":
 			// 	return <Cinematography setNextSection={setNextSection} />;
 
-			case "Lighting":
-				return <Lighting setNextSection={setNextSection} activeSection={activeSection} />; // Pass setNextSection
+			case "TechnicalWork":
+				return <TechnicalWork setNextSection={setNextSection} activeSection={activeSection} />; // Pass setNextSection
 			// case "VFX":
 			// 	return <VFX setNextSection={setNextSection} />;
 			// case "Graphics":

@@ -45,11 +45,11 @@ const Navbar = ({ setActiveSection }) => {
 					<li className="navitem">
 						<button
 							className={`navlinks ${
-								activeLink === "Lighting" ? "active" : ""
+								activeLink === "TechnicalWork" ? "active" : ""
 							}`}
-							onClick={() => handleLinkClick("Lighting")}
+							onClick={() => handleLinkClick("TechnicalWork")}
 						>
-							Lighting
+							Technical Work
 						</button>
 					</li>
 					{/* <li className="navitem">
